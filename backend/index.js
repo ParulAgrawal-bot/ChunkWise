@@ -12,7 +12,7 @@ import { answerQuestion } from "./services/chatService.js";
 import { compare, extractText, methods } from "./services/compareService.js";
 
 const app = express();
-app.use(cors({ origin: "http://localhost:3000" })); // no trailing slash
+app.use(cors({ origin: ["http://localhost:3000", process.env.FRONTEND_URL] })); // no trailing slash
 app.use(express.json());
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

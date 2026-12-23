@@ -1,7 +1,7 @@
 import { useState } from "react";
 import DropFileInput from "./DropFileInput.js";
 
-const API = "http://localhost:5000/api";
+const API = `${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api`;
 const MAX_PDF_SIZE = 5 * 1024 * 1024;
 
 export default function ChunkPicker({ onReady }) {
