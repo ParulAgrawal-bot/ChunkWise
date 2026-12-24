@@ -10,9 +10,15 @@ import { Document, DocumentChunk } from "./models/Document.js";
 import { embedAndStoreChunks } from "./services/embeddingService.js";
 import { answerQuestion } from "./services/chatService.js";
 import { compare, extractText, methods } from "./services/compareService.js";
-
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:5173",
+  "https://frontend-rosy-beta-9nj620p050.vercel.app",
+  "https://frontend-oeuuwknpi-parul-agrawals-projects-c7df4bca.vercel.app",
+  // add your production domain from Vercel → Domains here
+];
 const app = express();
-app.use(cors({ origin: ["http://localhost:3000", process.env.FRONTEND_URL] })); // no trailing slash
+app.use(cors({ origin: allowedOrigins })); // no trailing slash
 app.use(express.json());
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
