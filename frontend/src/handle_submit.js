@@ -24,7 +24,7 @@ export default function FileUpload(files) {
 
     setIsUploading(true);
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/chat`,  {
+      const response = await fetch(`${"https://chunkwise-fsh6.onrender.com"  || "http://localhost:5000"}/api/chat`,  {
         method: "POST",
         body: formData,
         // Do NOT set Content-Type manually.
